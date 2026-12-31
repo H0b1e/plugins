@@ -11,7 +11,7 @@ programs are not installed. Parallel execution depends on the host and permissio
 Use a CLI with `codex plugin` support. Run on the machine and profile used by Codex.
 
 ```sh
-codex plugin marketplace add H0b1e/plugins@feat/pstack-openai
+codex plugin marketplace add H0b1e/plugins
 codex plugin add pstack@hobie-plugins
 ```
 
