@@ -156,5 +156,17 @@ if extra:
     raise SystemExit(f"Review stale or untracked plugin files: {extra}")
 with ZipFile(archive) as z:
     assert {k: z.read(k) for k in z.namelist()} == files
-output(root / "pstack.zip", archive.getvalue())
+dest = root / "pstack.zip"
+if verify:
+    # Different zlib versions can encode identical files differently.
+    with ZipFile(dest) as z:
+        if z.namelist() != sorted(files):
+            raise SystemExit(f"Regenerate {dest}: unexpected archive entries")
+        for item in z.infolist():
+            key = item.filename
+            mode = 0o100755 if key in executable else 0o100644
+            if item.external_attr >> 16 != mode or z.read(item) != files[key]:
+                raise SystemExit(f"Regenerate {dest}: mismatch in {key}")
+else:
+    output(dest, archive.getvalue())
 print(meta["version"], len(skills), "skills,", len(books), "playbooks,", len(files), "files")
