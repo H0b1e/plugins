@@ -1,0 +1,19 @@
+{
+  "name": "pstack",
+  "version": "0.1.0",
+  "description": "A community adaptation of pstack for evidence-driven engineering work in Codex and ChatGPT desktop.",
+  "author": {
+    "name": "H0b1e"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "pstack",
+    "shortDescription": "Investigate bugs, design changes and verify results",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Use pstack to investigate a failing test.",
+      "Use pstack to assess the impact of this diff."
+    ]
+  }
+}
