@@ -2,6 +2,34 @@
 
 This community port of [pstack](../pstack) includes [60 skills](pstack/skills/) and [22 playbooks](pstack/skills/poteto-mode/playbooks/). The original Cursor and Claude Code integrations remain unchanged.
 
+## Choose a Codex installation method
+
+Both methods provide the same 60 skills and 22 playbooks. **Choose one.** Install standalone skills if you prefer short names. Choose the marketplace plugin if you want Codex to manage pstack as a single plugin or you already have skills with similar names.
+
+| | [Standalone skills](#codex-standalone-skills-short-names) | [Marketplace plugin](#codex-marketplace-plugin-prefixed-names) |
+|---|---|---|
+| Download | Run the Python installer to fetch the ZIP, or supply a local ZIP for offline installation. | Codex fetches the GitHub repository, registers the marketplace and installs pstack from it. |
+| Installation location | `~/.agents/skills/pstack-short/` | The Codex plugin cache |
+| Skill syntax | `$name` | `$pstack:name` |
+| First command | `$poteto-help` | `$pstack:poteto-help` |
+| Updates | Rerun the installer with `--update`. | Refresh the marketplace and reinstall the plugin using the commands below. |
+
+For example, to simplify the same error message, start a new Codex session and enter the line that matches your installation.
+
+**Standalone skills**
+
+```text
+$bro Explain this error in plain English: connection refused.
+```
+
+**Marketplace plugin**
+
+```text
+$pstack:bro Explain this error in plain English: connection refused.
+```
+
+Both methods use `$` to invoke skills. Neither registers slash commands such as `/bro`.
+
 ## Codex standalone skills (short names)
 
 Requires Python 3.9 or later. Run the commands below in an empty directory, or [download install.py](./install.py?raw=true) and run it directly. The installer downloads the ZIP from the main branch and falls back to Git if the download fails. No marketplace setup is required.
@@ -19,7 +47,7 @@ Invoke-WebRequest https://raw.githubusercontent.com/H0b1e/plugins/main/openai/in
 py install-pstack.py
 ```
 
-Start a new session and try `$poteto-help`, `$reframe`, `$bro` or `$poteto-mode`. Omit `pstack:` from any example in the table below. Short names use a dollar sign. The installer does not register slash commands.
+Start a new session and try `$poteto-help`, `$reframe`, `$bro` or `$poteto-mode`.
 
 - **Offline installation** — Download [pstack.zip](./pstack.zip?raw=true) and run `python3 install-pstack.py --zip pstack.zip`. On Windows, use `py` in place of `python3`.
 - **Update** — Run `python3 install-pstack.py --update`. The installer backs up the previous version under `~/.agents/pstack-backup-*/`. Merge any local edits manually.
@@ -39,19 +67,21 @@ To update, run `codex plugin marketplace upgrade hobie-plugins` followed by `cod
 
 ## Examples
 
-| Skill | Example prompt |
-|---|---|
-| `$pstack:in-your-own-words` | Restate my request and list any assumptions that still need confirmation. |
-| `$pstack:reframe` | In simulation, the CPU stops making progress while the clock keeps ticking. Help me describe this precisely. |
-| `$pstack:no-prose` | Review AGENTS.md and identify rules we could enforce with tests. |
-| `$pstack:create-verification-skill` | Create a repeatable acceptance test skill for this project. |
-| `$pstack:maintain-verification-skill` | Update the verification workflow to use the new startup command. |
-| `$pstack:setup-pstack` | Show the available tools and help me choose a review depth for this session. |
-| `$pstack:poteto-mode` | bug-fix Reproduce the failing test, fix the cause and rerun the test. |
-| `$pstack:poteto-help` | Which skill should I use to assess the risks of a change? |
-| `$pstack:sharpen` | Rewrite this prompt with clear success criteria. |
-| `$pstack:bro` | Explain this code in plain English. |
-| `$pstack:correct` | Find the cause of this recurring mistake and add a check that catches it. |
+Use the command in the column for your installation, followed by the example prompt.
+
+| Standalone | Marketplace | Example prompt |
+|---|---|---|
+| `$in-your-own-words` | `$pstack:in-your-own-words` | Restate my request and list any assumptions that still need confirmation. |
+| `$reframe` | `$pstack:reframe` | In simulation, the CPU stops making progress while the clock keeps ticking. Help me describe this precisely. |
+| `$no-prose` | `$pstack:no-prose` | Review AGENTS.md and identify rules we could enforce with tests. |
+| `$create-verification-skill` | `$pstack:create-verification-skill` | Create a repeatable acceptance test skill for this project. |
+| `$maintain-verification-skill` | `$pstack:maintain-verification-skill` | Update the verification workflow to use the new startup command. |
+| `$setup-pstack` | `$pstack:setup-pstack` | Show the available tools and help me choose a review depth for this session. |
+| `$poteto-mode` | `$pstack:poteto-mode` | bug-fix Reproduce the failing test, fix the cause and rerun the test. |
+| `$poteto-help` | `$pstack:poteto-help` | Which skill should I use to assess the risks of a change? |
+| `$sharpen` | `$pstack:sharpen` | Rewrite this prompt with clear success criteria. |
+| `$bro` | `$pstack:bro` | Explain this code in plain English. |
+| `$correct` | `$pstack:correct` | Find the cause of this recurring mistake and add a check that catches it. |
 
 ## ChatGPT Desktop
 
