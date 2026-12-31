@@ -2,7 +2,31 @@
 
 [原版 pstack](../pstack) 的社区移植版，提供 [60 个独立技能](pstack/skills/) 和 [22 个工作流](pstack/skills/poteto-mode/playbooks/)。安装一次即可按需选择。原版 Cursor 和 Claude Code 的入口保持不变。
 
-## Codex
+## Codex 独立技能安装（短名称）
+
+需要 Python 3.9+。在空目录运行以下命令，或[下载 install.py](./install.py?raw=true) 后直接运行。脚本下载主线 ZIP，超时后尝试用 Git 获取。无需添加插件市场。
+
+**Linux / macOS**
+
+```sh
+curl -fsSLo install-pstack.py https://raw.githubusercontent.com/H0b1e/plugins/main/openai/install.py && python3 install-pstack.py
+```
+
+**Windows PowerShell**
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/H0b1e/plugins/main/openai/install.py -OutFile install-pstack.py -ErrorAction Stop
+py install-pstack.py
+```
+
+重开会话输入 `$poteto-help`、`$reframe`、`$bro` 或 `$poteto-mode`。下表所有入口都可省去 `pstack:`。短名称使用美元符号，不会注册斜杠命令。
+
+- 离线安装可下载 [ZIP](./pstack.zip?raw=true)，运行 `python3 install-pstack.py --zip pstack.zip`。Windows 将 python3 换成 py。
+- 升级用 `python3 install-pstack.py --update`。旧版完整备份在 `~/.agents/pstack-backup-*/`，本地改动不会自动合并。
+- 安装目录为 `~/.agents/skills/pstack-short/`。卸载时将该目录移出技能目录即可。已有同名技能目录会阻止安装。
+- 现有市场插件不会被修改。两种方式并存时可能同时看到短名称和带前缀的入口。只需要短名称时可在 Codex 中禁用市场插件。
+
+## Codex 插件市场安装（带前缀）
 
 在安装了 Git 和支持 `codex plugin` 的 Codex CLI 的终端执行以下命令。桌面端和终端应使用同一个 Codex 配置目录。
 
@@ -47,6 +71,7 @@ Use Python 3.10+ and Git. Edit templates and build.py for host adaptations. Gene
 python openai/build.py
 python openai/build.py --check
 python openai/smoke.py
+python openai/smoke.py --standalone
 ```
 
 The smoke test installs the local marketplace under a temporary CODEX_HOME and compares Codex app-server discovery with the upstream directory list. Pass H0b1e/plugins as the argument to test the published main branch. No model inference is required.
